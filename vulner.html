@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>vulnerabilities</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+        <nav>
+      <a href="index.html">Home</a>| <a href="vulner.html">vulnerabilities</a>|
+      <a href="xss.html">XSS Challenge</a>| <a href="courses.html">courses</a>|
+    </nav>
+  
+    <div class="vulnerabilities-container">
+    <h2 class="3nwan">قائمة أشهر ثغرات الويب</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>الثغره</th>
+                <th>الوصف</th>
+                <th>الخطوره</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Injection</td>
+                <td>إرسال بيانات غير موثوقة كجزء من أمر أو استعلام</td>
+               <td><span class="risk-badge">حرجة(Criticl)</span></td>
+            </tr>
+            <tr>
+                <td>Borken Authentication</td>
+                <td>ضعف في إدارة الهوية وسرقة الجلسات(Sessions) للوصول للحسابات</td>
+                <td><span class="risk-badge">عالية</span></td>
+            </tr>
+            <tr>
+                <td>Sensitive Data Exposure</td>
+                <td>فشل النظام في حماية وتشفير البيانات الحساسة مثل أرقام البطاقات</td>
+                <td><span class="risk-badge">حرجة(Criticl)</span></td>
+            </tr>
+            <tr>
+                <td>XML External Entities</td>
+                <td>استغلال ثغرات في معالجة ملفات XML للوصول لملفات النظام الداخلية.</td>
+                <td><span class="risk-badge">عالية</span></td>
+            </tr>
+            <tr>
+                <td>Borken Access Control</td>
+                <td>السماح للمستخدمين بالوصول لصفحات أو صلاحيات ليست من حقهم.</td>
+                <td><span class="risk-badge">عالية</span></td>
+            </tr>
+            <tr>
+                <td>Security Misconfiguration</td>
+                <td>وجود أخطاء في إعدادات الخادم أو استخدام إعدادات افتراضية ضعيفة.</td>
+                  <td><span class="risk-badge">متوسطة</span></td>
+            </tr>
+            <tr>
+               <td>Cross-Site Scripting</td> 
+               <td>حقن أكواد جافاسكريبت خبيثة في المتصفح الخاص بالمستخدمين الآخرين.</td>
+                 <td><span class="risk-badge">عالية</span></td>
+            </tr>
+            <tr>
+                <td>Insecure Deserialization</td>
+                <td>استغلال طريقة تحويل البيانات إلى كائنات برمجية لتنفيذ هجمات عن بُعد.</td>
+                  <td><span class="risk-badge">حرجة(Critial)</span></td>
+            </tr>
+            <tr>
+                <td>Known vulnerabilities</td>
+                <td>استخدام برمجيات أو مكتبات قديمة تحتوي على ثغرات أمنية معروفة.</td>
+               <td><span class="risk-badge">عالية</span></td>
+            </tr>
+            <tr>
+                <td>Insufficient Logging</td>
+                <td>غياب نظام مراقبة وتسجيل العمليات، مما يخفي آثار الهجمات والاختراقات.</td>
+               <td><span class="risk-badge">حرجة(Critial)</span></td>
+            </tr>
+
+
+        </tbody>
+    </table>
+    </div>
+    <section style="margin-top: 40px; padding: 20px; background-color: #f9f9f9; border-radius: 10px;">
+    <h3>مراجع تعليمية إضافية <h3>
+    <p>للمزيد من المعلومات حول أشهر تهديدات أمن الويب، يمكنك زيارة المصدر التالي:</p>
+    <a href="https://www.cloudflare.com/learning/security/threats/owasp-top-10/" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       style="color: #002d5b; font-weight: bold; text-decoration: underline;">
+       دليل Cloudflare لثغرات OWASP Top 10
+    </a>
+</section>
+  </body>
+</html>
