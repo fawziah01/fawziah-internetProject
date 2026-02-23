@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>الحل الآمن - موقع احذر</title>
+    <link rel="stylesheet" href="style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+  <body>
+    <nav>
+      <a href="index.html">Home</a>| <a href="vulner.html">vulnerabilities</a>|
+      <a href="xss.html">XSS Challenge</a>| <a href="courses.html">courses</a>|
+    </nav>
+    <div class="container">
+      <h1>النسخة الآمنة (Secure Version)</h1>
+      <p>هنا نطبق معايير الحماية لمنع تنفيذ الأكواد.</p>
+
+      <section class="challenge-area">
+        <fieldset>
+          <legend>تجربة الحماية البرمجية</legend>
+          <label for="secureInput">انسخ الكود نفسه وشوف وش يصير :</label>
+          <textarea id="secureInput"></textarea>
+          <button onclick="runSecureFix()">تشغيل الحل الآمن</button>
+        </fieldset>
+
+        <div id="secureOutput"></div>
+      </section>
+
+      <section class="explanation-section">
+        <h3>شرح التحليل البرمجي (وش غيرنا؟)</h3>
+
+        <div class="unsafe-analysis">
+          <h4>الكود غير الآمن (السابق)</h4>
+          <p>
+            المشكلة: استخدمنا <strong>innerHTML</strong>، وهي برمجياً تسمح
+            للمتصفح بتنفيذ الأكواد المحقونة.
+          </p>
+        </div>
+
+        <div class="safe-analysis">
+          <h4>الكود الآمن (الحالي)</h4>
+          <p>
+            الحل: استخدمنا <strong>textContent</strong>، وهي برمجياً تعامل كل
+            شيء كنص مجرد وتمنع التنفيذ.
+          </p>
+        </div>
+      </section>
+
+      <a href="xss.html">العودة لصفحة التحدي</a>
+    </div>
+
+    <script>
+      function runSecureFix() {
+        var input = document.getElementById("secureInput").value;
+        var output = document.getElementById("secureOutput");
+
+        output.textContent = "النتيجة الآمنة: " + input;
+
+        if (input.includes("<")) {
+          alert(
+            "تم كشف محاولة حقن كود - المتصفح لم يقم بالتنفيذ بفضل خاصية textContent.",
+          );
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XSS</title>
+     <link rel="stylesheet" href="style.css" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body id="mainBody">
+        <nav>
+      <a href="index.html">Home</a>| <a href="vulner.html">vulnerabilities</a>|
+      <a href="xss.html">XSS Challenge</a>| <a href="courses.html">courses</a>|
+    </nav>
+
+    <div class="simulation-lab">
+        <h2> صفحة التحدي – XSS Challenge (تعليمي) 🧪</h2>
+        <p>شرح قصير: هنا راح نشوف كيف يفسر المتصفح الأكواد إذا لم يتم تأمين حقول الأدخال ,جرب تكتب كود برمجي ممكن ان المتصفح ينفذه على الشاشه  <br>اذا مافي عندك اي فكره انسخ الموجود        </p>
+
+        <div class="code-example-container">
+            <button class="copy-btn" onclick="copyCode()">نسخ الكود</button>
+            <code>&lt;img src="x" onerror="document.querySelector('.simulation-lab').style.backgroundColor = 'red'; alert('تم تغيير الخلفية !')"&gt;</code>
+        </div>
+        
+        <form id="challengeForm">
+            <label for="payloadInput">حقل الإدخال التعليمي (ألصق الكود هنا):</label>
+            <textarea id="payloadInput" placeholder="الصق الكود هنا..."></textarea>
+            <button type="button" onclick="triggerSimulation()">إرسال وتجربة</button>
+        </form>
+
+        <div id="resultDisplay" class="output-box"></div>
+
+        <div id="postActionExplanation" class="info-card" style="display:;">
+            <h3>💡 وش صار؟</h3>
+            <p id="explanationText"></p>
+        </div>
+
+        <a href="secure.html" style="text-decoration: none;">
+            <button type="button" class="nav-btn">انتقل لرؤية الحل الصحيح 🔐</button>
+        </a>
+    </div>
+
+    <script>
+    function triggerSimulation() {
+        const input = document.getElementById('payloadInput').value;
+        const output = document.getElementById('resultDisplay');
+        const explanation = document.getElementById('explanationText');
+        const infoCard = document.getElementById('postActionExplanation');
+        output.innerHTML = ''; 
+        output.innerHTML = input;
+        const scripts = output.getElementsByTagName("script");
+        for (let i = 0; i < scripts.length; i++) {
+            try {
+            
+                eval(scripts[i].innerText); 
+            } catch (e) {
+                console.error("خطأ في تنفيذ السكريبت المحقون:", e);
+            }
+        }
+        
+        infoCard.style.display = "block";
+        
+        if (input.includes('<script>') || input.includes('onerror')) {
+            explanation.innerHTML = "هذا الي صار ! المتصفح نفّذ الكود لأنه اعتبره جزء من الصفحة، وهذا خطر لأنه يسمح بسرقة البيانات أو التحكم في المتصفح.";
+        } else {
+            explanation.innerHTML = "دخلت نص عادي جرب تدخل كود برمجي";
+        }
+    }
+
+    function copyCode() {
+        const codeToCopy = document.querySelector('.code-example-container code').innerText;
+        navigator.clipboard.writeText(codeToCopy).then(() => {
+            alert('تم نسخ الكود بنجاح!');
+        }).catch(err => {
+            console.error('فشل النسخ:', err);
+            alert('فشل نسخ الكود، يرجى المحاولة يدوياً.');
+        });
+    }
+    </script>
+    
+</body>
+</html>
+</head>
+
+

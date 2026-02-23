@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>courses</title>
+    <link rel="stylesheet" href="style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+  <body>
+    <nav>
+      <a href="index.html">Home</a>| <a href="vulner.html">vulnerabilities</a>|
+      <a href="xss.html">XSS Challenge</a>| <a href="courses.html">courses</a>|
+    </nav>
+    <main>
+      <div class="g">
+        <article>
+          <img
+            src="image/unnamed (1).jpg"
+            alt="html forms"
+            width="100"
+            height="100"
+          />
+          <h3>HTML FORMS SECURITY BASICS</h3>
+          <p>-كيف نستقبل بيانات المستخدم</p>
+          <p>-أهمية استخدام label</p>
+          <p>-اختيار نوع input الصحيح</p>
+          <button onclick="fatahh()">تسجيل</button>
+        </article>
+        <article>
+          <img
+            src="image/unnamed.jpg"
+            alt="html forms"
+            width="100"
+            height="100"
+          />
+          <h3>UNDERSTANDING XSS (BEGINNER)</h3>
+          <p>-ماهي XSS</p>
+          <p>-كيف تحدث</p>
+          <p>-كيف نتجنبها</p>
+          <button onclick="fatahh()">تسجيل</button>
+        </article>
+        <article>
+          <img
+            src="image/unnamed (2).jpg"
+            alt="secure input"
+            width="100"
+            height="100"
+          />
+          <h3>SECURE INPUT HANDLING</h3>
+          <p>-الفرق بين safe/unsafe</p>
+          <p>عرض البيانات كنص</p>
+          <p>التفكير الامني للمطور</p>
+          <button onclick="fatahh()">تسجيل</button>
+        </article>
+        <article>
+          <img
+            src="image/unnamed (4).jpg"
+            alt="secure input"
+            width="100"
+            height="100"
+          />
+          <h3>Web Vulnerabilities Overview</h3>
+          <p>
+            - أمثلة على أخطر الثغرات -تأثير الثغرات على المستخدم والموقع -أهمية
+            الوعي الأمني للمطورين
+          </p>
+
+          <button onclick="fatahh()">تسجيل</button>
+        </article>
+        <article>
+          <img
+            src="image/unnamed (3).jpg"
+            alt="html forms"
+            width="100"
+            height="100"
+          />
+          <h3>Secure Web Development Principles</h3>
+          <p>
+            -التفكير الأمني أثناء تطوير المواقع -تقليل الأخطاء البرمجية الشائعة
+          </p>
+
+          <button onclick="fatahh()">تسجيل</button>
+        </article>
+      </div>
+      <h2>جدول تفاصيل الكورسات</h2>
+      <table
+        border="1"
+        style="width: 100%; border-collapse: collapse; text-align: center"
+      >
+        <thead>
+          <tr style="background-color: #002d5b; color: white">
+            <th>Course Code</th>
+            <th>Course Name</th>
+            <th>Instructor</th>
+            <th>Credit Hours</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>SEC101</td>
+            <td>HTML Forms Security</td>
+            <td>Dr. Sara</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td>XSS202</td>
+            <td>Understanding XSS</td>
+            <td>Eng. Ahmed</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <td>CYB303</td>
+            <td>SECURE INPUT HANDLING</td>
+            <td>Dr. Noura</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td>ETH404</td>
+            <td>Web Vulnerabilities Overview</td>
+            <td>Dr. Khalid</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td>FOR505</td>
+            <td>Secure Web Development Principles</td>
+            <td>Eng. Mona</td>
+            <td>4</td>
+          </tr>
+        </tbody>
+      </table>
+      <section id="nmothj" style="display: none">
+        <h2>نموذج التسجيل</h2>
+        <form>
+          <label>الاسم الثلاثي</label>
+          <input type="text" placeholder="الاسم" />
+          <label>البريد الالكتلروني </label>
+          <input type="email" placeholder="email" />
+          <label>رقم التواصل:</label>
+          <input type="number" placeholder="05xxxxxxxx" />
+          <p>الجنس</p>
+          <label for="X">ذكر</label>
+          <input type="radio" id="X" name="Z" />
+          <label for="Y">أنثى</label>
+          <input type="radio" id="Y" name="Z" />
+
+          <label for="city">اختر مدينتك</label>
+          <select id="city" name="city">
+            <option value="riyadh">الرياض</option>
+            <option value="jeddah">جدة</option>
+            <option value="dammam">الدمام</option>
+            <option value="khobar">الخبر</option>
+            <option value="mecca">مكة</option>
+            <option value="medina">المدينة المنورة</option>
+            <option value="taif">الطائف</option>
+            <option value="tabuk">تبوك</option>
+            <option value="hail">حائل</option>
+          </select>
+          <p>اختر أيام الحضور المناسبة لك (يمكنك اختيار أكثر من يوم):</p>
+
+          <input type="checkbox" id="sun" name="days" value="Sunday" />
+          <label for="sun">الأحد</label>
+
+          <input type="checkbox" id="mon" name="days" value="Monday" />
+          <label for="mon">الأثنين</label>
+
+          <input type="checkbox" id="tue" name="days" value="Tuesday" />
+          <label for="tue">الثلاثاء</label>
+
+          <input type="checkbox" id="wed" name="days" value="Wednesday" />
+          <label for="wed">الأربعاء</label>
+
+          <br /><br />
+          <button type="submit">إرسال طلب التسجيل النهائي</button>
+          <button type="reset">مسح كل البيانات</button>
+        </form>
+      </section>
+    </main>
+    <script>
+      function fatahh() {
+        var x = document.getElementById("nmothj");
+
+        x.style.display = "block";
+
+        x.scrollIntoView({ behavior: "smooth" });
+      }
+    </script>
+  </body>
+</html>
